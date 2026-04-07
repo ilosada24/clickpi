@@ -1,0 +1,28 @@
+<clickhouse>
+    <!-- ── S3 / MinIO Storage Configuration ── -->
+    <storage_configuration>
+        <disks>
+            <s3_minio>
+                <type>s3</type>
+                <endpoint>http://minio:9000/clickhouse-data/data/</endpoint>
+                <access_key_id>minioadmin</access_key_id>
+                <secret_access_key>minioadmin123</secret_access_key>
+                <metadata_path>/var/lib/clickhouse/disks/s3_minio/</metadata_path>
+            </s3_minio>
+        </disks>
+        <policies>
+            <s3_policy>
+                <volumes>
+                    <main>
+                        <disk>s3_minio</disk>
+                    </main>
+                </volumes>
+            </s3_policy>
+        </policies>
+    </storage_configuration>
+
+    <!-- ── Allow access to S3 from table functions / s3() ── -->
+    <s3>
+        <max_connections>200</max_connections>
+    </s3>
+</clickhouse>

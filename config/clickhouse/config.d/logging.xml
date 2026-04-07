@@ -1,0 +1,13 @@
+<clickhouse>
+    <logger>
+        <level>information</level>
+        <console>true</console>
+    </logger>
+    <query_log>
+        <database>system</database>
+        <table>query_log</table>
+        <flush_interval_milliseconds>7500</flush_interval_milliseconds>
+    </query_log>
+    <!-- Listen on all interfaces so the client container can connect -->
+    <listen_host>0.0.0.0</listen_host>
+</clickhouse>

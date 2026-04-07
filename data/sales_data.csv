@@ -1,0 +1,51 @@
+order_id,customer_id,product_name,category,quantity,unit_price,order_date,shipping_country,payment_method,is_returned
+1001,C-2001,Wireless Mouse,Electronics,2,29.99,2024-01-15 09:30:00,United States,credit_card,0
+1002,C-2002,USB-C Hub,Electronics,1,49.99,2024-01-15 10:15:00,Canada,paypal,0
+1003,C-2003,Desk Lamp,Home & Office,1,34.50,2024-01-15 11:00:00,United Kingdom,credit_card,0
+1004,C-2001,Mechanical Keyboard,Electronics,1,89.99,2024-01-16 08:45:00,United States,credit_card,0
+1005,C-2004,Notebook Set,Stationery,3,12.99,2024-01-16 14:20:00,Germany,bank_transfer,0
+1006,C-2005,Monitor Stand,Home & Office,1,59.99,2024-01-17 09:10:00,France,credit_card,1
+1007,C-2002,Webcam HD,Electronics,1,79.99,2024-01-17 11:30:00,Canada,paypal,0
+1008,C-2006,Ergonomic Chair,Furniture,1,299.99,2024-01-18 15:45:00,United States,credit_card,0
+1009,C-2003,Wireless Charger,Electronics,2,24.99,2024-01-18 16:00:00,United Kingdom,credit_card,0
+1010,C-2007,Standing Desk,Furniture,1,449.99,2024-01-19 10:00:00,Australia,credit_card,0
+1011,C-2001,Mouse Pad XL,Accessories,1,19.99,2024-01-19 10:30:00,United States,credit_card,0
+1012,C-2008,Headphones Pro,Electronics,1,159.99,2024-01-20 09:00:00,Japan,credit_card,0
+1013,C-2004,Fountain Pen,Stationery,2,45.00,2024-01-20 13:15:00,Germany,bank_transfer,0
+1014,C-2009,LED Strip Lights,Home & Office,3,15.99,2024-01-21 08:30:00,Spain,paypal,1
+1015,C-2010,Laptop Stand,Accessories,1,39.99,2024-01-21 11:45:00,Italy,credit_card,0
+1016,C-2005,Cable Organizer,Accessories,5,8.99,2024-01-22 09:00:00,France,credit_card,0
+1017,C-2011,Smart Speaker,Electronics,1,99.99,2024-01-22 14:30:00,United States,paypal,0
+1018,C-2002,HDMI Cable 2m,Accessories,2,11.99,2024-01-23 10:00:00,Canada,credit_card,0
+1019,C-2012,Desk Organizer,Home & Office,1,27.50,2024-01-23 16:20:00,Brazil,credit_card,0
+1020,C-2003,Power Strip,Home & Office,1,22.99,2024-01-24 09:45:00,United Kingdom,paypal,0
+1021,C-2013,Bluetooth Adapter,Electronics,1,14.99,2024-01-24 12:00:00,Mexico,credit_card,0
+1022,C-2001,Screen Cleaner Kit,Accessories,1,9.99,2024-01-25 08:15:00,United States,credit_card,0
+1023,C-2014,Ergonomic Mouse,Electronics,1,69.99,2024-01-25 11:30:00,South Korea,bank_transfer,0
+1024,C-2007,Monitor Arm,Furniture,1,129.99,2024-01-26 09:00:00,Australia,credit_card,0
+1025,C-2015,Noise Cancelling Earbuds,Electronics,1,199.99,2024-01-26 14:45:00,India,credit_card,0
+1026,C-2006,Office Footrest,Furniture,1,44.99,2024-01-27 10:30:00,United States,paypal,1
+1027,C-2016,USB Microphone,Electronics,1,119.99,2024-01-27 15:00:00,Netherlands,credit_card,0
+1028,C-2008,Keyboard Wrist Rest,Accessories,1,16.99,2024-01-28 08:30:00,Japan,credit_card,0
+1029,C-2017,Portable SSD 1TB,Electronics,1,89.99,2024-01-28 12:15:00,Sweden,credit_card,0
+1030,C-2003,Smart Plug 4-Pack,Home & Office,1,34.99,2024-01-29 09:00:00,United Kingdom,paypal,0
+1031,C-2018,Webcam Light,Accessories,2,21.99,2024-01-29 11:45:00,Poland,credit_card,0
+1032,C-2001,USB Drive 128GB,Electronics,3,18.99,2024-01-30 08:00:00,United States,credit_card,0
+1033,C-2019,Drawing Tablet,Electronics,1,249.99,2024-01-30 14:30:00,Taiwan,bank_transfer,0
+1034,C-2020,Desk Mat Large,Accessories,1,29.99,2024-01-31 09:15:00,Singapore,credit_card,0
+1035,C-2004,Planner 2024,Stationery,1,24.99,2024-01-31 13:00:00,Germany,bank_transfer,0
+1036,C-2021,Ethernet Cable 10m,Accessories,2,13.99,2024-02-01 08:30:00,Portugal,paypal,0
+1037,C-2002,Router WiFi 6,Electronics,1,139.99,2024-02-01 10:00:00,Canada,credit_card,0
+1038,C-2022,Task Light,Home & Office,1,54.99,2024-02-02 11:15:00,Austria,credit_card,0
+1039,C-2005,Wireless Presenter,Electronics,1,32.99,2024-02-02 15:30:00,France,credit_card,0
+1040,C-2023,Desk Clock,Home & Office,1,42.50,2024-02-03 09:00:00,Switzerland,bank_transfer,0
+1041,C-2001,Laptop Sleeve 15in,Accessories,1,24.99,2024-02-03 12:30:00,United States,credit_card,0
+1042,C-2024,Mechanical Numpad,Electronics,1,44.99,2024-02-04 08:45:00,Denmark,credit_card,0
+1043,C-2003,Smart Bulb Pack,Home & Office,2,19.99,2024-02-04 14:00:00,United Kingdom,paypal,0
+1044,C-2025,Portable Monitor,Electronics,1,189.99,2024-02-05 10:30:00,Norway,credit_card,0
+1045,C-2006,File Cabinet,Furniture,1,179.99,2024-02-05 16:00:00,United States,credit_card,0
+1046,C-2010,Laptop Cooler,Accessories,1,34.99,2024-02-06 09:15:00,Italy,credit_card,0
+1047,C-2026,Docking Station,Electronics,1,149.99,2024-02-06 13:45:00,Finland,bank_transfer,0
+1048,C-2007,Whiteboard 90x60,Home & Office,1,64.99,2024-02-07 08:30:00,Australia,credit_card,0
+1049,C-2027,Graphic Card Brace,Accessories,1,19.99,2024-02-07 11:00:00,Belgium,credit_card,0
+1050,C-2001,Surge Protector,Home & Office,1,27.99,2024-02-08 09:00:00,United States,paypal,0

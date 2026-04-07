@@ -1,0 +1,19 @@
+<clickhouse>
+    <profiles>
+        <developer>
+            <max_memory_usage>10000000000</max_memory_usage>
+        </developer>
+    </profiles>
+
+    <users>
+        <developer>
+            <password>clickpass</password>
+            <profile>developer</profile>
+            <quota>default</quota>
+            <networks>
+                <ip>::/0</ip>
+            </networks>
+            <access_management>1</access_management>
+        </developer>
+    </users>
+</clickhouse>

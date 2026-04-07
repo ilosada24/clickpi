@@ -1,0 +1,7 @@
+<clickhouse>
+  <!-- Docs: <https://clickhouse.com/docs/operations/settings/settings_users/> -->
+  <users>
+    <!-- Remove the built-in default user. Developer user is defined in developer.xml -->
+    <default remove="remove"/>
+  </users>
+</clickhouse>

@@ -1,0 +1,12 @@
+# Docker
+clickhouse-data/
+clickhouse-logs/
+minio-data/
+
+# Generated data
+data/sales_export.parquet
+data/events_export.csv
+
+# OS
+.DS_Store
+Thumbs.db
