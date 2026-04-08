@@ -169,6 +169,51 @@ Create a table `elearning_exam.user_consent_log (user_id UInt32, consent_type St
 Write the `CREATE TABLE` statement and a `system.tables` query to verify the TTL is set.
 
 ---
+
+## 7. Access Control
+
+**Scenario**: Your platform is onboarding new team members with different access needs.
+
+### Task 7.1: Create Users and Roles
+Create a user `intern` with password `intern_pass` and a role `intern_role` that has SELECT-only access to the `elearning_exam` database. Assign the role and set it as the default role. Write the full DDL statements.
+
+### Task 7.2: Row Policy
+The `intern` should only see course completions where `certificate_issued = 1` (they are building a certificate verification tool). Create a row policy on `course_completions` that enforces this restriction for the `intern` user.
+
+### Task 7.3: Quota and Settings Profile
+Create a quota limiting the `intern` to 30 queries per hour and 1M rows read per hour. Also create a settings profile that enforces `readonly = 1` and `max_memory_usage = 500000000` (500 MB). Apply both to the `intern` user.
+
+---
+
+## 8. Replication and Sharding
+
+**Scenario**: You are designing the production deployment for the e-learning analytics platform across a 3-shard, 2-replica cluster named `elearning_cluster`.
+
+### Task 8.1: ReplicatedMergeTree DDL
+Write the `CREATE TABLE` statement for a `ReplicatedMergeTree` version of `course_completions` using standard ZooKeeper path conventions and macros. Include `ON CLUSTER`.
+
+### Task 8.2: Distributed Table
+Write the `CREATE TABLE` statement for a Distributed table called `course_completions_dist` that sits on top of the replicated local table from Task 8.1. Use `cityHash64(user_id)` as the sharding key.
+
+### Task 8.3: Conceptual Question
+In one sentence each, answer:
+1. What happens if you INSERT into a Distributed table vs. directly into a ReplicatedMergeTree table?
+2. What does `ON CLUSTER` do and why is it necessary?
+3. A replica shows `queue_size = 500` and `active_replicas = 1` out of `total_replicas = 2` in `system.replicas`. What is likely happening?
+
+---
+
+## 9. System Tables and Settings
+
+**Scenario**: Production dashboards are slow and you need to diagnose the issue.
+
+### Task 9.1: Part Analysis
+Write a query against `system.parts` that shows, for each table in `elearning_exam`, the number of active parts, total rows, total size on disk, and the compression ratio (uncompressed / compressed). Order by total size descending.
+
+### Task 9.2: Setting Limits
+Write a SELECT query against `course_completions` that enforces these limits inline using the `SETTINGS` clause: `max_threads = 2`, `max_memory_usage = 100000000`, `max_execution_time = 5`. Then write the query you would use to find and kill a long-running query from `system.processes`.
+
+---
 ---
 
 <details>
@@ -458,5 +503,105 @@ TTL recorded_at + INTERVAL 2 YEAR DELETE;                       -- row TTL
 SELECT name, engine_full
 FROM system.tables
 WHERE database = 'elearning_exam' AND name = 'user_consent_log';
+```
+
+### 7. Access Control Solutions
+```sql
+-- 7.1
+CREATE USER intern IDENTIFIED WITH sha256_password BY 'intern_pass'
+    DEFAULT DATABASE elearning_exam;
+
+CREATE ROLE intern_role;
+GRANT SELECT ON elearning_exam.* TO intern_role;
+GRANT intern_role TO intern;
+SET DEFAULT ROLE intern_role TO intern;
+
+-- 7.2
+CREATE ROW POLICY cert_only
+    ON elearning_exam.course_completions
+    FOR SELECT
+    USING certificate_issued = 1
+    TO intern;
+
+-- 7.3
+CREATE QUOTA intern_quota
+    FOR INTERVAL 1 HOUR
+        MAX QUERIES 30,
+        MAX READ ROWS 1000000
+    TO intern;
+
+CREATE SETTINGS PROFILE intern_profile
+    SETTINGS
+        readonly = 1,
+        max_memory_usage = 500000000
+    TO intern;
+```
+
+### 8. Replication and Sharding Solutions
+```sql
+-- 8.1
+CREATE TABLE elearning_exam.course_completions ON CLUSTER 'elearning_cluster'
+(
+    event_id UUID,
+    user_id UInt32,
+    course_id LowCardinality(String),
+    completed_at DateTime,
+    score Decimal(5, 2),
+    certificate_issued UInt8
+)
+ENGINE = ReplicatedMergeTree(
+    '/clickhouse/tables/{shard}/elearning_exam/course_completions',
+    '{replica}'
+)
+PRIMARY KEY (course_id, completed_at)
+ORDER BY (course_id, completed_at, event_id);
+
+-- 8.2
+CREATE TABLE elearning_exam.course_completions_dist ON CLUSTER 'elearning_cluster'
+AS elearning_exam.course_completions
+ENGINE = Distributed(
+    'elearning_cluster',
+    'elearning_exam',
+    'course_completions',
+    cityHash64(user_id)
+);
+
+-- 8.3
+-- 1. INSERT into Distributed buffers rows locally then ships them async to the
+--    correct shard based on the sharding key. INSERT into ReplicatedMergeTree
+--    writes directly to the local replica, which then replicates to peers.
+-- 2. ON CLUSTER executes the DDL on all nodes of the named cluster simultaneously,
+--    ensuring consistent schema without running statements on each node manually.
+-- 3. One replica is down (active_replicas < total_replicas) and the healthy replica
+--    has 500 pending replication tasks queued. Check system.replication_queue for
+--    specific errors: SELECT * FROM system.replication_queue WHERE num_tries > 0;
+```
+
+### 9. System Tables and Settings Solutions
+```sql
+-- 9.1
+SELECT
+    table,
+    count() AS part_count,
+    sum(rows) AS total_rows,
+    formatReadableSize(sum(bytes_on_disk)) AS total_size,
+    round(sum(data_uncompressed_bytes) / sum(data_compressed_bytes), 2) AS compression_ratio
+FROM system.parts
+WHERE database = 'elearning_exam' AND active = 1
+GROUP BY table
+ORDER BY sum(bytes_on_disk) DESC;
+
+-- 9.2
+SELECT count(), avg(score)
+FROM elearning_exam.course_completions
+SETTINGS max_threads = 2, max_memory_usage = 100000000, max_execution_time = 5;
+
+-- Find and kill a long-running query:
+SELECT query_id, user, elapsed, left(query, 80) AS preview
+FROM system.processes
+WHERE elapsed > 30
+ORDER BY elapsed DESC;
+
+KILL QUERY WHERE query_id = '<query_id_from_above>';
 ```
 </details>

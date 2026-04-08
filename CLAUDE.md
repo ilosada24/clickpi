@@ -63,3 +63,7 @@ Files are designed to run in order (each builds on the previous):
 | `05_deduplication_mutations.sql` | Lightweight DELETE, ReplacingMergeTree, CollapsingMergeTree, Versioned, TTL |
 | `06_mock_exam.md` | Comprehensive mock exam covering all topics, with solutions |
 | `07_joins_and_ctes.sql` | INNER/LEFT/RIGHT/FULL JOIN, ANY vs ALL semantics, CTEs, subqueries, UNION ALL |
+| `08_access_control.sql` | Users, roles, grants, row policies, quotas, settings profiles |
+| `09_replication_and_sharding.sql` | ReplicatedMergeTree, Distributed engine, clusters, remote() |
+| `10_system_tables_and_settings.sql` | system.parts/columns/merges/disks, key settings, KILL QUERY |
+| `11_external_engines.sql` | URL, MySQL, PostgreSQL engines, Memory, Null, Buffer, Set, Join, merge() |
